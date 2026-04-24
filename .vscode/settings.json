@@ -1,0 +1,9 @@
+{
+  "go.goroot": "${env:GOROOT}",
+  "go.alternateTools": {
+    "go": "${env:GOROOT}/bin/go"
+  },
+  "gopls": {
+    "build.buildFlags": []
+  }
+}
