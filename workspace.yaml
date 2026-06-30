@@ -1,85 +1,87 @@
-# Workspace manifest mẫu – dùng khi tạo workspace mới (seed từ clone workspace/templates, thư mục workspaces/)
-# Thay moetadmin và git.vhv.vn nếu cần (mặc định: git.vhv.vn)
-# defaults.revision: dev – sync/checkout dùng nhánh dev; main dùng cho release.
-# Gateway code nằm trong go/packages/shared/gateway (shared); gateway app import từ git.vhv.vn/go/shared/gateway.
-
-defaults:
-  revision: dev
-
 workspace:
-  name: "moetadmin"
-  type: saas
-  version: "1.0.0"
-  domain: "localhost:8080"
-  api_base_path: "/"
-
-# shared_services: danh sách services chạy trên shared infrastructure, không clone vào workspace này.
-# Gateway sẽ register các service này dựa trên pb đã được generate vào go/packages/shared/pb.
-# Trùng với repositories sẽ bị bỏ qua (dedup theo service_key).
+    name: moetadmin
+    type: saas
+    version: 1.0.0
+    domain: localhost:8080
+    api_base_path: /
+defaults:
+    remote: ""
+    revision: dev
+    depth: 0
 shared_services:
-  - service_key: authentication
-    proto_dir: authentication
-  - service_key: authorization
-    proto_dir: authorization
-  - service_key: media
-    proto_dir: media
-
+    - service_key: authentication
+      proto_dir: authentication
+    - service_key: authorization
+      proto_dir: authorization
+    - service_key: media
+      proto_dir: media
 repositories:
-  # Go gateway app (submodule riêng per workspace; gateway là subgroup của go: go/gateway/<name>)
-  - name: go/gateway
-    path: go/apps/gateway
-    source: https://git.vhv.vn/go/gateway/moetadmin.git
-    ref: dev
-    backend_go:
-      service_key: gateway
-      route_prefix: /
-      app_path: go/apps/gateway
-      proto_dir: gateway
-      internal_host: localhost
-      internal_port: "8080"
-      default_port: "8080"
-      timeout_ms: 30000
-      grpc_enabled: false
-
-  - name: go/shared
-    path: go/packages/shared
-    source: https://git.vhv.vn/go/shared.git
-    ref: dev
-
-  # React
-  - name: react/app-gov-portal
-    path: react/apps/app-gov-portal
-    source: https://git.vhv.vn/react/app-gov-portal.git
-    ref: dev
-
-  - name: react/authentication
-    path: react/packages/authentication
-    source: https://git.vhv.vn/react/packages/authentication.git
-    ref: dev
-
-  - name: react/i18n
-    path: react/packages/shared
-    source: https://git.vhv.vn/react/packages/shared.git
-    ref: dev
-
-  # Docs
-  - name: docs/dev-manual
-    path: docs/dev-manual
-    source: https://git.vhv.vn/docs/dev-manual.git
-    ref: dev
-
-  - name: docs/architecture
-    path: docs/architecture
-    source: https://git.vhv.vn/docs/architecture.git
-    ref: dev
-
-  # Templates & resource
-  - name: templates
-    path: templates
-    source: https://git.vhv.vn/workspace/templates.git
-    ref: dev
-
-  - name: vhv/i18n
-    path: resource/i18n
-    source: https://git.vhv.vn/vhv/i18n.git
-    ref: dev
+    - name: go/gateway
+      path: go/apps/gateway
+      source: https://git.vhv.vn/go/gateway/moetadmin.git
+      ref: dev
+      backend_go:
+        service_key: gateway
+        route_prefix: /
+        proto_dir: gateway
+        app_path: go/apps/gateway
+        internal_host: localhost
+        internal_port: "8080"
+        default_port: "8080"
+        timeout_ms: 30000
+    - name: go/shared
+      path: go/packages/shared
+      source: https://git.vhv.vn/go/shared.git
+      ref: dev
+    - name: react/app-gov-portal
+      path: react/apps/app-gov-portal
+      source: https://git.vhv.vn/react/app-gov-portal.git
+      ref: dev
+    - name: react/authentication
+      path: react/packages/authentication
+      source: https://git.vhv.vn/react/packages/authentication.git
+      ref: dev
+    - name: react/i18n
+      path: react/packages/shared
+      source: https://git.vhv.vn/react/packages/shared.git
+      ref: dev
+    - name: docs/dev-manual
+      path: docs/dev-manual
+      source: https://git.vhv.vn/docs/dev-manual.git
+      ref: dev
+    - name: docs/architecture
+      path: docs/architecture
+      source: https://git.vhv.vn/docs/architecture.git
+      ref: dev
+    - name: templates
+      path: templates
+      source: https://git.vhv.vn/workspace/templates.git
+      ref: dev
+    - name: vhv/i18n
+      path: resource/i18n
+      source: https://git.vhv.vn/vhv/i18n.git
+      ref: dev
+    - name: react/app-ioc-dashboard
+      path: react/apps/app-ioc-dashboard
+      source: https://git.vhv.vn/react/app-ioc-dashboard.git
+      ref: dev
+    - name: react/app-school-portal
+      path: react/apps/app-school-portal
+      source: https://git.vhv.vn/react/app-school-portal.git
+      ref: dev
+    - name: react/app-teacher-portal
+      path: react/apps/app-teacher-portal
+      source: https://git.vhv.vn/react/app-teacher-portal.git
+      ref: dev
+    - name: react/app-student-portal
+      path: react/apps/app-student-portal
+      source: https://git.vhv.vn/react/app-student-portal.git
+      ref: dev
+    - name: react/app-developer-portal
+      path: react/apps/app-developer-portal
+      source: https://git.vhv.vn/react/app-developer-portal.git
+      ref: dev
+    - name: react/app-marketplace
+      path: react/apps/app-marketplace
+      source: https://git.vhv.vn/react/app-marketplace.git
+      ref: dev
