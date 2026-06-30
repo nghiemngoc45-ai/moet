@@ -47,6 +47,11 @@ repositories:
     ref: dev
 
   # React
+  - name: react/app-gov-portal
+    path: react/apps/app-gov-portal
+    source: https://git.vhv.vn/react/app-gov-portal.git
+    ref: dev
+
   - name: react/authentication
     path: react/packages/authentication
     source: https://git.vhv.vn/react/packages/authentication.git
