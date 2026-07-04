@@ -15,16 +15,10 @@
 [submodule "docs/architecture"]
 	path = docs/architecture
 	url = https://git.vhv.vn/docs/architecture
-[submodule "templates"]
-	path = templates
-	url = https://git.vhv.vn/workspace/templates
 [submodule "resource/i18n"]
 	path = resource/i18n
 	url = https://git.vhv.vn/vhv/i18n
 	branch = main
-[submodule "react/apps/app-ioc-dashboard"]
-	path = react/apps/app-ioc-dashboard
-	url = https://git.vhv.vn/react/app-ioc-dashboard.git
 [submodule "react/apps/app-school-portal"]
 	path = react/apps/app-school-portal
 	url = https://git.vhv.vn/react/app-school-portal.git
@@ -37,6 +31,3 @@
 [submodule "react/apps/app-developer-portal"]
 	path = react/apps/app-developer-portal
 	url = https://git.vhv.vn/react/app-developer-portal.git
-[submodule "react/apps/app-marketplace"]
-	path = react/apps/app-marketplace
-	url = https://git.vhv.vn/react/app-marketplace.git
